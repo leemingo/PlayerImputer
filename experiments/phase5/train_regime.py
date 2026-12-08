@@ -1,6 +1,6 @@
-"""Phase 5: train one regime (A: competition 9; B: 9, 10, 135) on the multi-competition dataset.
+"""Phase 5: train one regime (A: competition 9; B: 9, 10, 135; C: 9, 10) on the multi-competition dataset.
 
-usage: train_regime.py --regime A|B --data_dir ROOT --out DIR [--w_acc 2.0] [--seed 0]
+usage: train_regime.py --regime A|B|C --data_dir ROOT --out DIR [--w_acc 2.0] [--seed 0]
 Run 001 setup otherwise (imputer_params.json transformer block, train.py _phase2_trainer: EarlyStopping patience 5, min_epochs 100,
 max_epochs 200, one best_model.ckpt). Normalisation statistics are fitted on the regime's train matches and saved to
 DIR/phase2_stats.json. Early stopping uses the valid matches of the trained competitions. Test is not read here; it is evaluated
@@ -9,7 +9,7 @@ separately, once per competition, with the saved statistics.
 import os, sys, json, argparse
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-REGIMES = {"A": (9,), "B": (9, 10, 135)}
+REGIMES = {"A": (9,), "B": (9, 10, 135), "C": (9, 10)}
 ap = argparse.ArgumentParser()
 ap.add_argument("--regime", choices=REGIMES, required=True)
 ap.add_argument("--data_dir", required=True)
