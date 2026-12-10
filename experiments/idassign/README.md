@@ -62,3 +62,26 @@ python experiments/idassign/train_noise.py --base_run $PLAYERIMPUTER_RUN --data_
 
 The most confident half of the points is 92-97 % correct. With these ids, player-match aggregates (mean speed, average
 position) and team / pressure metrics close 80-95 % of the gap between anchors only and real ids.
+
+## Final configuration (2026-12-10)
+Used for the past-season generation and as the baseline of every further experiment:
+1. **AssignNet alone** (`assignnet.py predict --no_gk`, model trained on ~3.0k tracking-labelled matches); the priors stack
+   (`run_order.py`) adds only 0.2-0.7 pt and is not used at generation time.
+2. **Id confidence**: isotonic calibration of the Hungarian margin (fitted on the 26/27 proxy set and UCL/UEL); points with
+   confidence >= 0.9 (about half) are 96-97 % correct.
+3. **PlayerImputer fine-tuned with id noise** (`train_noise.py`, default mix of true-id and assigned-id copies, 15 epochs, lr 5e-5),
+   then the deployed Kalman/RTS smoothing.
+
+Id-noise fine-tune vs the deployed model and vs a matched control (`train_noise.py --control`: same samples and steps, true ids
+only); hidden players, median position error with assigned ids, Kalman:
+
+| set | deployed | control | id noise |
+|---|---|---|---|
+| 26/27 BL1/BL2 (ids removed) | 3.29 m | 3.27 m | 3.22 m |
+| past BL1/BL2 25/26 | 3.49 m | 3.45 m | 3.39 m |
+| past 3. Liga | 4.14 m | 4.14 m | 4.05 m |
+| UCL/UEL 25/26 | 3.45 m | 3.39 m | 3.33 m |
+
+The gain over the control (1.5-2 %) comes from the id noise, not from the extra training; hidden-player acceleration correlation
+rises by about 0.03 and there is no loss with real ids. Not adopted: a two-pass re-assignment against the first imputation
+(+0.6 pt id accuracy for twice the imputation cost) and position-disagreement signals (no gain over the calibrated confidence).
