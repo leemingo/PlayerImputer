@@ -7,3 +7,5 @@ stores/
 
 # papers (copyright) / local files
 *.pdf
+
+.claude/settings.local.json
