@@ -1,0 +1,11 @@
+# caches and local run outputs (not part of the code)
+__pycache__/
+*.pyc
+mlruns/
+lightning_logs/
+stores/
+
+# papers (copyright) / local files
+*.pdf
+
+.claude/settings.local.json
