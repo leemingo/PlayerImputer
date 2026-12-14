@@ -64,7 +64,10 @@ The most confident half of the points is 92-97 % correct. With these ids, player
 position) and team / pressure metrics close 80-95 % of the gap between anchors only and real ids.
 
 ## Final configuration (2026-12-10)
-Used for the past-season generation and as the baseline of every further experiment:
+Used for the past-season generation and as the baseline of every further experiment. Of the 5,251 past Big-5 matches
+(2023/24-2025/26), 1,826 (Premier League 2023/24-2025/26, La Liga 2023/24, Ligue 1 2023/24) were first generated with the
+previous imputer (`v1-phase5-B`) and regenerated with this configuration in production on 2026-12-14; since then every past
+Big-5 match uses it:
 1. **AssignNet alone** (`assignnet.py predict --no_gk`, model trained on ~3.0k tracking-labelled matches); the priors stack
    (`run_order.py`) adds only 0.2-0.7 pt and is not used at generation time.
 2. **Id confidence**: isotonic calibration of the Hungarian margin (fitted on the 26/27 proxy set and UCL/UEL); points with
